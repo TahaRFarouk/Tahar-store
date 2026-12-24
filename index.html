@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tahar, a demo shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo-note" data-text="demo"></p>
+<header class="top">
+  <a class="logo" href="index.html">Tahar</a>
+  <div class="languages" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="fr" lang="fr">Français</button>
+    <button type="button" data-lang="ar" lang="ar">العربية</button>
+  </div>
+  <button type="button" class="cart-button" id="open-cart"><span data-text="cart"></span> <span id="cart-count">0</span></button>
+</header>
+
+<main>
+  <h1 data-text="headline"></h1>
+  <div class="tools">
+    <label><span data-text="search"></span><input type="search" id="search" autocomplete="off"></label>
+    <div class="categories" id="categories" role="group"></div>
+  </div>
+  <ul class="products" id="products"></ul>
+  <p id="no-results" data-text="noResults" hidden></p>
+</main>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title" data-text="cart"></h2>
+    <button type="button" class="plain" id="close-cart" data-text="close"></button>
+  </div>
+  <p id="cart-empty" data-text="empty"></p>
+  <ul class="cart-list" id="cart-list"></ul>
+  <form id="checkout" novalidate>
+    <p class="cart-total"><span data-text="total"></span> <strong id="cart-total"></strong></p>
+    <label><span data-text="name"></span><input name="name" autocomplete="name"></label>
+    <label><span data-text="phone"></span><input name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="0500 00 00 00"></label>
+    <label><span data-text="city"></span><input name="city" autocomplete="address-level2"></label>
+    <p class="error" id="form-error" role="alert"></p>
+    <button data-text="order"></button>
+  </form>
+  <p id="thanks" role="status" hidden></p>
+</dialog>
+
+<script src="products.js"></script>
+<script src="texts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
